@@ -1,0 +1,7 @@
+node_modules/
+
+.openai/
+.DS_Store
+.env
+.env.*
+.serpentshaper-static-build

@@ -1,0 +1,22 @@
+.edit-tools,.view-tools,.exports,.visual-footer {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.edit-tools {margin:14px 0 20px}
+.edit-tools button,.view-tools button {font:600 .8rem/1.2 system-ui,sans-serif;padding:8px 11px;min-height:36px;color:#deead8;background:#1b3024;border:1px solid #405747;border-radius:6px;cursor:pointer}
+.edit-tools button:enabled:hover,.view-tools button:enabled:hover {background:#2b4934}
+.edit-tools button:disabled,.view-tools button:disabled,.exports button:disabled {opacity:.48;cursor:default}
+#draft-status,.art-note {font:400 .8rem/1.55 system-ui,sans-serif;color:#b7c9b8}
+#draft-status {margin-left:auto}
+.visual-footer {justify-content:space-between;gap:12px}
+.exports {gap:16px}
+.view-tools #fit {min-width:65px}
+.view-tools #fit:disabled {opacity:1}
+.stage.pannable {cursor:grab;touch-action:none;user-select:none}
+.stage.pannable:active {cursor:grabbing}
+.art-note {margin:0 0 16px;text-align:left}
+#export-error:empty {display:none}
+#export-error {color:#ffc695}
+.local-label {font:500 .75rem system-ui,sans-serif;color:#e7d3a0;margin-left:6px}
+@media(max-width:600px){
+  .view-tools button,.edit-tools button,.exports button {min-height:44px}
+  .visual-footer {justify-content:center}
+  .exports {justify-content:space-evenly;width:100%}
+}
