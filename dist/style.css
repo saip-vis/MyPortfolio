@@ -101,7 +101,7 @@ article:has(.open:hover,.open:focus-visible) .play{background:var(--blue)}
 @media(prefers-reduced-motion:reduce){#case[open]{animation:none}.play{display:none}}
 #cinema.blackout::before{content:"";position:absolute;inset:0;background:#000;z-index:4;pointer-events:none}
 
-#cinema[aria-label^="PuckYou"] canvas,#cinema[aria-label^="SerpentShaper"] canvas{image-rendering:auto}
+#cinema[aria-label^="NHL Engine"] canvas,#cinema[aria-label^="SerpentShaper"] canvas{image-rendering:auto}
 
 .mobile-availability{display:none}
 .preview{aspect-ratio:2;background:#ecf1fa;border-radius:12px}

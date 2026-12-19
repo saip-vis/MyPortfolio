@@ -339,7 +339,7 @@ function resize(){
   const aspect=innerWidth/innerHeight;
   H=Math.round(Math.max(360,Math.min(560,315/aspect)));W=Math.round(H*aspect);X=W/2;Y=H/2;
   buffer.width=W;buffer.height=H;
-  const hd=/^(SerpentShaper|PuckYou)/.test(layer.getAttribute('aria-label'));
+  const hd=/^(SerpentShaper|NHL Engine)/.test(layer.getAttribute('aria-label'));
   const ratio=hd?Math.min(innerHeight/H*Math.min(devicePixelRatio,2),Math.sqrt(3000000/(W*H))):1;
   canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
   c.imageSmoothingEnabled=!!hd;

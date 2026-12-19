@@ -3,7 +3,7 @@
  const room=$('room'),classic=$('classic'),stage=$('stage'),objects=$('objects');
  const portrait=matchMedia('(max-aspect-ratio:4/5)');
  const points=[
-  ['rink','PuckYou',[30.5,54,9,43],[21,51,14,22]],
+  ['rink','NHL Engine',[30.5,54,9,43],[21,51,14,22]],
   ['flow','Diagramora',[52,65,17,10],[48,54,24,8]],
   ['map','Storm Signal',[82,30,19,22],[81,36,23,10]],
   ['snake','SerpentShaper',[83,54,19,23],[81,48,23,11]],

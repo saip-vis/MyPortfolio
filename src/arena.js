@@ -35,7 +35,7 @@ export function stands(texture,rand){
     c.fillStyle='#80d5fa';c.fillRect(0,316,w,3);c.fillRect(0,381,w,3);
     c.font='bold 35px sans-serif';c.textAlign='center';
     for(let i=0;i<8;i++){
-      c.fillStyle='#c1e9ff';c.fillText('PUCKYOU',192+i*384,362);
+      c.fillStyle='#c1e9ff';c.fillText('NHL ENGINE',192+i*384,362);
       c.fillStyle='#448ace';c.fillRect(i*384-45,347,90,5);
     }
   }));
