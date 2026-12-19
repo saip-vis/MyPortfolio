@@ -5,3 +5,6 @@ node_modules/
 .env
 .env.*
 .serpentshaper-static-build
+
+.analytics/
+__pycache__/

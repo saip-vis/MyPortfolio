@@ -15,3 +15,11 @@ For a visual regression check, verify that both the notebook and its turning pag
 Each project has a 2-second, 30 fps silent clip and a WebP poster. The cards fetch video on mouse hover or keyboard focus. Full intros still run interactively. The HyperFrames compositions in dist/previews use the same Three.js scenes via the hf-seek handler in src/cinema.js.
 
 To regenerate after rebuilding, serve dist at http://127.0.0.1:5198/ (or set PREVIEW_URL), then run node src/render-previews.cjs with Playwright, Chrome, FFmpeg and cwebp available. This local exporter samples the composition timeline directly. The site only needs the built dist folder.
+
+## Local traffic dashboard
+
+Run `python3 analytics.py` with Python 3.10 or later. Use http://127.0.0.1:5199/ for the instrumented portfolio and http://127.0.0.1:5199/analytics for the dashboard. The older static preview and static hosting do not collect counts. This runs on loopback only. Do not expose the development server or the dashboard to the internet.
+
+Daily totals are stored outside the site in .analytics/counts.sqlite, excluded from Git. No visitor IDs, URLs, IP addresses, or cookies are saved by this counter. It honors Global Privacy Control and Do Not Track. Visits are page loads, including repeats. Project opens are direct clicks from the room or Quick View. Automatic transitions, hover previews and replays are excluded. GitHub clicks measure outbound clicks from this portfolio only.
+
+To collect public traffic later, the deployment needs a persistent event store and an authenticated reporting interface. The static site stays uninstrumented unless the server supplies the metrics meta tag.
