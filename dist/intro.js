@@ -359,12 +359,17 @@ reduced.addEventListener('change',()=>{if(reduced.matches)finish()});
 window.playIntro=function(item,done,force=false){
   if(running||(!force&&reduced.matches)||!scenes[item.art]||!c)return done();
   const [draw,duration]=scenes[item.art];
+  // Retain the full scene and its final reveal while shortening playback.
+  const rate=(item.art==='map'||item.art==='snake')?duration/(duration-1.5):1;
   layer.setAttribute('aria-label',item.name+' introduction');
   resize();layer.showModal();
   const start=performance.now();
   function frame(now){
     if(!running)return;
-    const t=Math.max(0,(now-start)/1000);
+    const elapsed=Math.max(0,(now-start)/1000)*rate;
+    // Match the WebGL snake timing without accelerating the cuts or blackout.
+    const snakeRate=1.15*1.15;
+    const t=item.art==='snake'?elapsed+(snakeRate-1)*Math.max(0,Math.min(elapsed-3.02,(5.21-3.02)/snakeRate)):elapsed;
     if(t>=duration)return finish();
     try{
       c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);c.globalAlpha=1;

@@ -519,14 +519,19 @@ window.playIntro=(item,done,force=false)=>{
      post=pipeline();
    }
    const {duration,draw}=stories[item.art](scene,cam,tl);
+   // Retain the full scene and its final reveal while shortening playback.
+   const rate=(item.art==='map'||item.art==='snake')?duration/(duration-1.5):1;
    resize();post.uniforms.warp.value=0;
    screen.hidden=false;screen.style.display='block';flat.style.display='none';
    layer.setAttribute('aria-label',item.name+' introduction');layer.showModal();
-   let last=null,t=0;
+   let last=null,elapsed=0;
    function frame(now){
      if(!live)return;
      try{
-       if(last!==null)t+=min(.12,(now-last)*.001);
+       if(last!==null)elapsed+=min(.12,(now-last)*.001)*rate;
+       // After the third cut, accelerate the snake until the bite fades.
+       const snakeRate=1.15*1.15;
+       const t=item.art==='snake'?elapsed+(snakeRate-1)*Math.max(0,Math.min(elapsed-3.02,(5.21-3.02)/snakeRate)):elapsed;
        last=now;
        if(t>=duration)return finish();
        tl.time(t,false);draw(t,post.uniforms);

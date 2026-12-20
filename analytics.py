@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-PROJECTS = dict(flow='Diagramora', rink='NHL Engine', snake='SerpentShaper', map='Storm Signal')
+PROJECTS = dict(flow='Diagramora', rink='NHL Engine', snake='SerpentShaper', map='Storm Signal', council='Prompt Aid')
 ALLOWED = {'view', 'quick', 'github', 'linkedin', 'demo.snake'} | {
     f'{action}.{key}' for key in PROJECTS for action in ('room', 'quick', 'source')
 }

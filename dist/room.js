@@ -7,6 +7,7 @@
   ['flow','Diagramora',[52,65,17,10],[48,54,24,8]],
   ['map','Storm Signal',[82,30,19,22],[81,36,23,10]],
   ['snake','SerpentShaper',[83,54,19,23],[81,48,23,11]],
+  ['council','Prompt Aid',[11,65,16,12],[14,68,24,10]],
   ['about','About Me',[47,23,19,21],[41,35,24,11],'#about'],
   ['github','GitHub',[53,43.5,11,15],[49,44,15,7],'experience'],
   ['mail','Contact',[66,61,7,7],[65,56,6,5],'#contact']
@@ -18,13 +19,14 @@
    if(reduced.matches||!window.gsap)return launch(item);
    const box=el.getBoundingClientRect(),frame=stage.getBoundingClientRect();
    const x=box.left+box.width/2-frame.left,y=box.top+box.height/2-frame.top;
+   const council=key==='council';
    room.classList.add('entering');
    transition=gsap.timeline({onComplete(){
      launch(item);
      reset();
    }}).set(stage,{transformOrigin:x+'px '+y+'px'})
-    .to(stage,{xPercent:-50,yPercent:-50,x:frame.width/2-x,y:frame.height/2-y,scale:3.7,duration:.78,ease:'power3.inOut'})
-    .to(stage,{opacity:0,duration:.2,ease:'power2.in'},.58);
+    .to(stage,{xPercent:-50,yPercent:-50,x:frame.width/2-x,y:frame.height/2-y,scale:council?1.75:3.7,duration:council?.35:.78,ease:'power3.inOut'})
+    .to(stage,{opacity:0,duration:.2,ease:'power2.in'},council?.15:.58);
  }
  function reset(){
    if(!transition)return;
@@ -71,8 +73,11 @@
    }
    audio.resume();
    const on=$('rain').getAttribute('aria-pressed')==='false';
-   toggle($('rain'),on,on?'Turn rain sound off':'Turn rain sound on');sound();
+   toggle($('rain'),on,on?'Turn rain and intro sounds off':'Turn rain and intro sounds on');sound();
  };
+ document.addEventListener('council-audio',e=>{
+   if(audio&&$('rain').getAttribute('aria-pressed')==='true')e.detail(audio);
+ });
  function sound(){
    if(volume)volume.gain.setTargetAtTime(!room.hidden&&!document.hidden&&$('rain').getAttribute('aria-pressed')==='true'?.15:0,audio.currentTime,.1);
  }

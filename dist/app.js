@@ -1,4 +1,9 @@
 const work = [
+  {name:'Prompt Aid',art:'council',tags:['Software'],repo:'Prompt-Aid',stack:'SwiftUI · Python · Ranked-choice voting',
+   summary:'Watch AI agents debate different ways to approach a prompt, then follow the votes to see which idea wins.',
+   question:'What if your first idea isn’t your best one?',
+   story:'I wanted to see what gets lost when an AI settles on a single interpretation of a request. Ask for a pizza shop website and you could get a neighborhood classic or a neon slice bar. I built Agent Council to let different agents propose directions, critique each other’s ideas and rank their choices.',
+   decision:'The pizza demo starts with a 2–2–1 split. When the third proposal drops out, its voter’s next choice takes the lead, 3–2. I made those transfers visible so you can trace the decision. The demo uses saved ballots and leaves agent scores alone.'},
   {name:'Diagramora', art:'flow', tags:['Software'], repo:'Diagramora',
    stack:'Python · Flask · MediaPipe · JavaScript',
    summary:'Speak and gesture to draw a flowchart, then rearrange the steps and export your diagram.',
@@ -22,6 +27,7 @@ const work = [
    decision:'The app keeps source geography separate from modeled damage estimates. The backend serves cached map data and limits the investigation assistant to a defined set of tools. The scenarios are for exploration, not live flood warnings.'}
 ];
 const art = {
+  council:'<img src="previews/council/still.webp" alt="Five tabbies at a conference table with a golden fish trophy">',
   flow: `<svg viewBox="0 0 560 280"><g fill="none" stroke="#638be0" stroke-width="3"><path d="M5 142H200M325 142H391V69H560M391 142V211H560"/><circle cx="391" cy="142" r="5" fill="#fff"/></g>
   <g font-size="15" font-weight="650" text-anchor="middle" fill="#19336a" style="filter:drop-shadow(0 6px 6px #3861bb25)">
   <rect x="38" y="118" width="110" height="48" rx="24" fill="white" stroke="#79a1ff" stroke-width="2"/><text x="93" y="148">Start</text>
@@ -46,6 +52,7 @@ function figure(item) {
 function source(item, cls='') {
   return item.repo ? '<a class="'+cls+'" href="https://github.com/saip-vis/'+item.repo+'">View on GitHub</a>' : '';
 }
+dialog.addEventListener('close',()=>dialog.classList.remove('paper-reveal'));
 function show(item){
   const tool=item.art==='snake'?'<a class="primary" href="explorer/MainInterface/index.html" target="_blank" rel="noopener">Open SerpentShaper</a>':'';
   const detail=document.querySelector('#detail');
