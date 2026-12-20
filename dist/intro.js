@@ -360,7 +360,7 @@ window.playIntro=function(item,done,force=false){
   if(running||(!force&&reduced.matches)||!scenes[item.art]||!c)return done();
   const [draw,duration]=scenes[item.art];
   // Retain the full scene and its final reveal while shortening playback.
-  const rate=(item.art==='map'||item.art==='snake')?duration/(duration-1.5):1;
+  const rate=item.art==='map'?duration/(duration-2.5):item.art==='snake'?duration/(duration-1.5):1;
   layer.setAttribute('aria-label',item.name+' introduction');
   resize();layer.showModal();
   const start=performance.now();

@@ -520,7 +520,7 @@ window.playIntro=(item,done,force=false)=>{
    }
    const {duration,draw}=stories[item.art](scene,cam,tl);
    // Retain the full scene and its final reveal while shortening playback.
-   const rate=(item.art==='map'||item.art==='snake')?duration/(duration-1.5):1;
+   const rate=item.art==='map'?duration/(duration-2.5):item.art==='snake'?duration/(duration-1.5):1;
    resize();post.uniforms.warp.value=0;
    screen.hidden=false;screen.style.display='block';flat.style.display='none';
    layer.setAttribute('aria-label',item.name+' introduction');layer.showModal();
